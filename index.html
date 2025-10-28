@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Metadata dasar dokumen HTML -->
+    <meta charset="UTF-8"> <!-- Menentukan karakter yang digunakan (UTF-8 agar bisa menampilkan karakter bahasa Indonesia) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Supaya tampilan responsif di perangkat mobile -->
+    <title>Statistik Penduduk Kota Medan 2024</title> <!-- Judul halaman di tab browser -->
+
+    <!-- Mengimpor library Chart.js dari CDN untuk membuat grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ===== GAYA DASAR HALAMAN ===== */
+        body {
+            font-family: Arial, sans-serif; /* Mengatur jenis huruf */
+            background-color: #f8f6f3; /* Warna latar belakang lembut */
+            color: #2d2a26; /* Warna teks utama */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===== HEADER DENGAN GAMBAR BACKGROUND ===== */
+        .header {
+            background-image: url('https://www.rumah123.com/seo-cms/assets/Medan_Kota_c5625f2988/Medan_Kota_c5625f2988.webp');
+            background-size: cover; /* Gambar menyesuaikan lebar header */
+            background-position: center; /* Gambar difokuskan di tengah */
+            background-repeat: no-repeat;
+            padding: 50px 0;
+            position: relative; /* Agar bisa diberi lapisan transparan */
+        }
+
+        /* Lapisan putih transparan di atas gambar header */
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(255, 255, 255, 0.75); /* Warna putih transparan */
+            z-index: 0; /* Di bawah teks utama */
+        }
+
+        /* Supaya teks dan gambar logo muncul di atas lapisan transparan */
+        .header * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header img {
+            width: 120px; /* Ukuran logo */
+        }
+
+        .header h1 {
+            color: #5b3a1c; /* Warna judul utama */
+            margin: 10px 0 0 0;
+        }
+
+        .header h3 {
+            color: #c4a484; /* Warna subjudul */
+            margin: 5px 0;
+        }
+
+        .header a {
+            color: #5b3a1c;
+            text-decoration: none; /* Menghapus garis bawah pada link */
+            font-weight: bold;
+        }
+
+        /* ===== TABEL DATA ===== */
+        table {
+            border-collapse: collapse; /* Menggabungkan batas sel */
+            width: 80%; /* Lebar tabel */
+        }
+
+        th, td {
+            border: 1px solid #5b3a1c; /* Garis tabel */
+            padding: 8px; /* Jarak isi dengan garis */
+            text-align: center;
+        }
+
+        th {
+            background-color: #5b3a1c; /* Warna latar judul kolom */
+            color: white; /* Warna teks di header tabel */
+        }
+
+        caption {
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            color: #5b3a1c;
+            padding: 20px 0;
+        }
+
+        /* ===== GAMBAR PETA ===== */
+        .peta-container {
+            text-align: center;
+            margin: 40px 0 20px 0;
+        }
+
+        .peta-container img {
+            width: 70%; /* Skala gambar peta */
+            border: 2px solid #5b3a1c;
+            border-radius: 10px; /* Sudut gambar melengkung */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ====== BAGIAN HEADER ====== -->
+    <div class="header">
+        <center>
+            <!-- Logo Kota Medan -->
+            <img src="https://siduta.pemkomedan.go.id/assets/img/lpk_img/8/Logo_Kota_Medan_(Seal_of_Medan)_svg.png" alt="Logo Kota Medan">
+            
+            <!-- Judul dan subjudul halaman -->
+            <h1>Statistik Penduduk Kota Medan</h1>
+            <h3>Berdasarkan Jenis Kelamin Tahun 2024</h3>
+
+            <!-- Sumber data resmi dengan link ke BPS -->
+            <p>Sumber Data:
+                <a href="https://medankota.bps.go.id/id/statistics-table/2/MzEjMg==/jumlah-penduduk-kota-medan-menurut-kecamatan-dan-jenis-kelamin.html"
+                   target="_blank">BPS Kota Medan</a>
+            </p>
+        </center>
+    </div>
+
+    <!-- ====== PENJELASAN TEKS ====== -->
+    <p align="center" style="margin: 20px;">
+        Berikut merupakan data jumlah penduduk Kota Medan tahun 2024 menurut kecamatan dan jenis kelamin,
+        berdasarkan publikasi resmi dari Badan Pusat Statistik (BPS) Kota Medan.
+    </p>
+
+    <!-- ====== GAMBAR PETA ADMINISTRASI ====== -->
+    <div class="peta-container">
+        <h3 style="color:#5b3a1c;">Peta Administrasi Kota Medan</h3>
+        <img src="https://petatematikindo.files.wordpress.com/2016/01/administrasi-kota-medan-a1.jpg?w=723" alt="Peta Kota Medan">
+    </div>
+
+    <!-- ====== TABEL DATA STATISTIK ====== -->
+    <center>
+        <table bgcolor="#fffaf0">
+            <caption>Tabel 1. Jumlah Penduduk Kota Medan Menurut Jenis Kelamin Tahun 2024</caption>
+            <tr>
+                <th>No</th>
+                <th>Kecamatan</th>
+                <th>Laki-Laki</th>
+                <th>Perempuan</th>
+                <th>Total</th>
+            </tr>
+            <!-- Setiap baris berisi data penduduk per kecamatan -->
+            <tr><td>1</td><td>Medan Tuntungan</td><td>49.924</td><td>51.145</td><td>101.069</td></tr>
+            <tr><td>2</td><td>Medan Johor</td><td>79.248</td><td>76.606</td><td>155.854</td></tr>
+            <tr><td>3</td><td>Medan Amplas</td><td>65.628</td><td>66.775</td><td>132.403</td></tr>
+            <tr><td>4</td><td>Medan Denai</td><td>86.388</td><td>86.193</td><td>172.581</td></tr>
+            <tr><td>5</td><td>Medan Area</td><td>58.428</td><td>59.924</td><td>118.352</td></tr>
+            <tr><td>6</td><td>Medan Kota</td><td>40.501</td><td>44.278</td><td>84.779</td></tr>
+            <tr><td>7</td><td>Medan Maimun</td><td>24.331</td><td>25.516</td><td>49.847</td></tr>
+            <tr><td>8</td><td>Medan Polonia</td><td>30.223</td><td>30.687</td><td>60.910</td></tr>
+            <tr><td>9</td><td>Medan Baru</td><td>17.175</td><td>18.891</td><td>36.066</td></tr>
+            <tr><td>10</td><td>Medan Selayang</td><td>51.344</td><td>53.081</td><td>104.425</td></tr>
+            <tr><td>11</td><td>Medan Sunggal</td><td>66.390</td><td>68.260</td><td>134.650</td></tr>
+            <tr><td>12</td><td>Medan Helvetia</td><td>83.372</td><td>85.991</td><td>169.363</td></tr>
+            <tr><td>13</td><td>Medan Petisah</td><td>34.828</td><td>37.771</td><td>72.599</td></tr>
+            <tr><td>14</td><td>Medan Barat</td><td>43.915</td><td>45.512</td><td>89.427</td></tr>
+            <tr><td>15</td><td>Medan Timur</td><td>56.820</td><td>60.182</td><td>117.002</td></tr>
+            <tr><td>16</td><td>Medan Perjuangan</td><td>51.769</td><td>54.009</td><td>105.778</td></tr>
+            <tr><td>17</td><td>Medan Tembung</td><td>75.373</td><td>74.762</td><td>150.135</td></tr>
+            <tr><td>18</td><td>Medan Deli</td><td>97.139</td><td>95.337</td><td>192.476</td></tr>
+            <tr><td>19</td><td>Medan Labuhan</td><td>69.654</td><td>66.536</td><td>136.190</td></tr>
+            <tr><td>20</td><td>Medan Marelan</td><td>98.352</td><td>93.413</td><td>191.765</td></tr>
+            <tr><td>21</td><td>Medan Belawan</td><td>56.800</td><td>53.812</td><td>110.612</td></tr>
+        </table>
+    </center>
+
+    <br><br>
+
+    <!-- ====== GRAFIK BAR DENGAN CHART.JS ====== -->
+    <center>
+        <h3 style="color:#5b3a1c;">Grafik Jumlah Penduduk (Laki-laki & Perempuan)</h3>
+        <canvas id="grafikPenduduk" width="900" height="400"></canvas> <!-- Kanvas tempat grafik ditampilkan -->
+    </center>
+
+    <script>
+        // Mengambil elemen canvas untuk menampilkan grafik
+        const ctx = document.getElementById('grafikPenduduk').getContext('2d');
+
+        // Membuat objek grafik menggunakan Chart.js
+        const grafikPenduduk = new Chart(ctx, {
+            type: 'bar', // Jenis grafik: batang (bar chart)
+            data: {
+                labels: [
+                    "Tuntungan","Johor","Amplas","Denai","Area","Kota","Maimun","Polonia",
+                    "Baru","Selayang","Sunggal","Helvetia","Petisah","Barat","Timur",
+                    "Perjuangan","Tembung","Deli","Labuhan","Marelan","Belawan"
+                ],
+                datasets: [
+                    {
+                        label: 'Laki-Laki', // Label untuk data pertama
+                        data: [49924,79248,65628,86388,58428,40501,24331,30223,17175,51344,66390,83372,34828,43915,56820,51769,75373,97139,69654,98352,56800],
+                        backgroundColor: '#5b3a1c' // Warna batang laki-laki
+                    },
+                    {
+                        label: 'Perempuan', // Label untuk data kedua
+                        data: [51145,76606,66775,86193,59924,44278,25516,30687,18891,53081,68260,85991,37771,45512,60182,54009,74762,95337,66536,93413,53812],
+                        backgroundColor: '#c4a484' // Warna batang perempuan
+                    }
+                ]
+            },
+            options: {
+                plugins: {
+                    legend: { 
+                        labels: { 
+                            color: '#5b3a1c', // Warna teks legenda
+                            font: { size: 12 }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#5b3a1c' }, // Warna label sumbu X
+                        grid: { color: '#e0d5c5' }   // Warna garis grid sumbu X
+                    },
+                    y: {
+                        ticks: { color: '#5b3a1c' }, // Warna label sumbu Y
+                        grid: { color: '#e0d5c5' }   // Warna garis grid sumbu Y
+                    }
+                }
+            }
+        });
+    </script>
+
+    <!-- ====== FOOTER HALAMAN ====== -->
+    <footer>
+        <hr style="border: 1px solid #5b3a1c; width:80%;"> <!-- Garis pemisah atas footer -->
+        <p>&copy; 2025 | Statistik Kota Medan - Visualisasi Data Penduduk</p>
+    </footer>
+
+</body>
+</html>
